@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Weather App</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        input, button { padding: 10px; font-size: 16px; }
+        .weather { margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>Weather App</h1>
+    <input type="text" id="city" placeholder="Enter city">
+    <button onclick="getWeather()">Get Weather</button>
+    <div class="weather" id="weather"></div>
+
+    <script>
+        const apiKey = "36ec6bd28a890d53cbcbf32e1592d5f6";
+
+        function getWeather() {
+            const city = document.getElementById("city").value;
+            if (!city) {
+                document.getElementById("weather").innerHTML = "Please enter a city.";
+                return;
+            }
+            fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.cod !== 200) {
+                        document.getElementById("weather").innerHTML = data.message;
+                        return;
+                    }
+                    const weatherData = `
+                        <h2>${data.name}, ${data.sys.country}</h2>
+                        <p>Temperature: ${data.main.temp} °C</p>
+                        <p>Weather: ${data.weather[0].description}</p>
+                        <p>Humidity: ${data.main.humidity}%</p>
+                        <p>Wind Speed: ${data.wind.speed} m/s</p>
+                    `;
+                    document.getElementById("weather").innerHTML = weatherData;
+                })
+                .catch(error => {
+                    document.getElementById("weather").innerHTML = "Error fetching weather data.";
+                });
+        }
+    </script>
+</body>
+</html>

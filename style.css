@@ -1,0 +1,54 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    transition: background 1s ease-in-out;
+}
+
+.weather-app {
+    padding: 20px;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 15px;
+    background: #ff9800;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.weather-info {
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.icon {
+    width: 100px;
+}
+
+.sunny {
+    background: linear-gradient(to bottom, #fbc02d, #f57f17);
+}
+
+.cloudy {
+    background: linear-gradient(to bottom, #90a4ae, #607d8b);
+}
+
+.rainy {
+    background: linear-gradient(to bottom, #4a90e2, #003366);
+}
+
+.night {
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+}
